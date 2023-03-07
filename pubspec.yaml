@@ -77,3 +77,14 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
+
+  fonts:
+    - family: Kollektif
+      fonts:
+        - asset: fonts/Kollektif.ttf
+        - asset: fonts/Kollektif-italic.ttf
+          style: italic
+    - family: Norwester
+      fonts:
+        - asset: fonts/norwester.otf
+       

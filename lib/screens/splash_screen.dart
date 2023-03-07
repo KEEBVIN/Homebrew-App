@@ -8,6 +8,7 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  
   @override
   void initState() {
     super.initState();
@@ -30,9 +31,11 @@ class _SplashScreenState extends State<SplashScreen> {
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: [Text("HOMEBREW"), Text("Great Coffee at Home")],
+          //letter spacing in figma is basically px * 0.01em and 1 em to px is 0.16px so its current px size * 0.16 for letter spacing
+          children: [Text("HOMEBREW", style: TextStyle(fontFamily: 'Norwester', color: Color(0xFFFFFFFF), fontSize: 48, letterSpacing: 7.68)), Text("Great Coffee at Home", style: TextStyle(fontFamily: 'Kollektif', color: Color(0xFFFFFFFF),fontSize: 18, letterSpacing: 2.88))],
         ),
       ),
+      backgroundColor: Color(0xFF4C748B),
     );
   }
 }
