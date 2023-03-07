@@ -18,7 +18,87 @@ void main() {
     });
 
     test('throws ArgumentError on negative number', () {
-      expect(() => CoffeeTools.cupsToOunces(0), throwsArgumentError);
+      expect(() => CoffeeTools.cupsToOunces(-1), throwsArgumentError);
+    });
+  });
+
+  group("Ounces to Grams", () {
+    test('calculates grams on 1 cup', () {
+      var ounces = CoffeeTools.cupsToOunces(1);
+      var grams = CoffeeTools.ouncesToGrams(ounces);
+      //6oz * 28 = 168grams
+      expect(grams, 168);
+    });
+
+    test('calculates grams on positive number of cups', () {
+      var ounces = CoffeeTools.cupsToOunces(4);
+      var grams = CoffeeTools.ouncesToGrams(ounces);
+      //4 * 6 * 28 = 672
+      expect(grams, 672);
+    });
+
+    test('throws ArgumentError on zero', () {
+      expect(() => CoffeeTools.ouncesToGrams(0), throwsArgumentError);
+    });
+
+    test('throws ArgumentError on negative number', () {
+      expect(() => CoffeeTools.ouncesToGrams(-1), throwsArgumentError);
+    });
+  });
+
+group("French press Coffee Tool", () {
+    test('calculates coffee grams on 1 cup', () {
+      var ounces = CoffeeTools.cupsToOunces(1);
+      var grams = CoffeeTools.ouncesToGrams(ounces);
+      var amt = CoffeeTools.french(grams);
+      //6oz * 28 = 168grams
+      //168/14 = 12 grams of coffee
+      expect(amt, 12);
+    });
+
+    test('calculates coffee grams on positive number of cups', () {
+      var ounces = CoffeeTools.cupsToOunces(4);
+      var grams = CoffeeTools.ouncesToGrams(ounces);
+      var amt = CoffeeTools.french(grams);
+      //4 * 6 * 28 = 672
+      //672/14 = 48
+      expect(amt, 48);
+    });
+
+    test('throws ArgumentError on zero', () {
+      expect(() => CoffeeTools.french(0), throwsArgumentError);
+    });
+
+    test('throws ArgumentError on negative number', () {
+      expect(() => CoffeeTools.french(-1), throwsArgumentError);
+    });
+  });
+  
+  group("Drip Machine Coffee Tool", () {
+    test('calculates coffee grams on 1 cup', () {
+      var ounces = CoffeeTools.cupsToOunces(1);
+      var grams = CoffeeTools.ouncesToGrams(ounces);
+      var amt = CoffeeTools.drip(grams);
+      //6oz * 28 = 168grams
+      // 168 / 17 = 10 grams
+      expect(amt, 10);
+    });
+
+    test('calculates coffee grams on positive number of cups', () {
+      var ounces = CoffeeTools.cupsToOunces(4);
+      var grams = CoffeeTools.ouncesToGrams(ounces);
+      var amt = CoffeeTools.drip(grams);
+      //4 * 6 * 28 = 672
+      //672 / 17 = 40 
+      expect(amt, 40);
+    });
+
+    test('throws ArgumentError on zero', () {
+      expect(() => CoffeeTools.drip(0), throwsArgumentError);
+    });
+
+    test('throws ArgumentError on negative number', () {
+      expect(() => CoffeeTools.drip(-1), throwsArgumentError);
     });
   });
 }
