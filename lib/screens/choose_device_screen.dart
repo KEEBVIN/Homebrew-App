@@ -17,10 +17,10 @@ class _ChooseDeviceScreenState extends State<ChooseDeviceScreen> {
         body: Center(
             child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children:[
+          children: [
             Padding(
                 child: Text("What Coffee Maker are you using?",
-                    style: TextStyle( 
+                    style: TextStyle(
                         color: Color(0xFF4C748B),
                         fontFamily: 'Montserrat',
                         fontSize: 18)),
@@ -67,6 +67,8 @@ class _ChooseDeviceScreenState extends State<ChooseDeviceScreen> {
               width: 400,
             ),
             Padding(
+
+                /* TEMPRORARILY GOING TO REMAIN HERE IN CASE CI IS REGRESSED OR SO
                 child: FlatButton(
                 
                 //temp disabled
@@ -81,21 +83,24 @@ class _ChooseDeviceScreenState extends State<ChooseDeviceScreen> {
                       borderRadius: BorderRadius.circular(20)),
                   minWidth: 280,
                   height: 46,
+                  
+                ), */
+                child: TextButton(
+                  child: Text("Continue",
+                      style: TextStyle(
+                          fontFamily: 'Montserrat',
+                          fontSize: 14,
+                          color: (fp ? Color(0xFFFFFFFF) : Color(0xFF757474)))),
+                  onPressed: null,
+                  style: TextButton.styleFrom(
+                      backgroundColor:
+                          (fp ? Color(0xFF4C748B) : Color(0xFFE2E2E2)),
+                      minimumSize: Size(280, 46),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20))),
                 ),
                 padding: EdgeInsets.fromLTRB(0, 20, 0, 0)),
           ],
-        ))
-
-        /*
-        Container(
-                child: ListTile(
-                  title: Text("French Press", style: TextStyle(fontFamily: 'Montserrat', color: Color(0xFF4C748B), fontSize: 14)),
-                  onTap: () => {},
-                  trailing: Icon(Icons.check, color: Color(0xFF4C748B))
-                ),
-              ),
-           */
-
-        );
+        )));
   }
 }
