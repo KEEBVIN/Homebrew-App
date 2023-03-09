@@ -87,4 +87,8 @@ flutter:
     - family: Norwester
       fonts:
         - asset: fonts/norwester.otf
+    - family: Montserrat
+      fonts: 
+        - asset: fonts/Montserrat-Medium.ttf
+        
        
