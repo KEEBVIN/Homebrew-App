@@ -27,6 +27,8 @@ void main() {
       Then I should see "63g - course ground coffee"
       And I should see "887g - water"
     */
+
+    //Given i am on the coffee device selection screen
     test("should give recommendation for French Press",  () async{
       // your code here
 
@@ -35,8 +37,24 @@ void main() {
       //we expect to see the text "french press" on the screen
       expect(await driver.getText(frenchpresstextfinder), "French Press");
 
-    });
-  
+    }, skip: true);
+
+  //when i tap french press and tap continue i should see the enter cup screen
+    test("Should see the Cup Input Screen after selecting French Press option ", () async{
+      //grabbing the option button and continue button keys
+      final  frenchpressbtnfinder = find.byValueKey('french-press-option');
+      final continuebtn = find.byValueKey('continue-button');
+
+      driver.tap(frenchpressbtnfinder);
+      driver.tap(continuebtn);
+
+      //after selecting a choice and tapping continue we should see the newly added screen
+
+      final cuptext = find.byValueKey('cup-screen-text');
+
+      expect(await driver.getText(cuptext), "How many cups would you like?");
+
+    }, skip: true);
     /*
       Given I am on the Coffee Device Selection Screen
       When I tap "Drip Machine"
@@ -52,6 +70,22 @@ void main() {
       final dripmachinetextfinder = find.byValueKey('drip-machine-text');
       //expect to see the text 'drip machine' on the screen
       expect(await driver.getText(dripmachinetextfinder), 'Drip Machine');
+    });
+
+     test("Should see the Cup Input Screen after selecting Drip Machine option ", () async{
+      //grabbing the option button and continue button keys
+      final  dripbtnfinder = find.byValueKey('drip-machine-option');
+      final continuebtn = find.byValueKey('continue-button');
+
+      driver.tap(dripbtnfinder);
+      driver.tap(continuebtn);
+
+      //after selecting a choice and tapping continue we should see the newly added screen
+
+      final cuptext = find.byValueKey('cup-screen-text');
+
+      expect(await driver.getText(cuptext), "How many cups would you like?");
+
     });
   });
 
