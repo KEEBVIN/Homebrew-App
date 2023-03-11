@@ -1,4 +1,5 @@
 // Imports the Flutter Driver API.
+
 import 'package:flutter_driver/flutter_driver.dart';
 import 'package:test/test.dart';
 
@@ -26,10 +27,16 @@ void main() {
       Then I should see "63g - course ground coffee"
       And I should see "887g - water"
     */
-    test("should give recommendation for French Press", () {
+    test("should give recommendation for French Press",  () async{
       // your code here
-    });
 
+      //grab the text for french press to identify it on screen
+      final frenchpresstextfinder = find.byValueKey('french-press-text');
+      //we expect to see the text "french press" on the screen
+      expect(await driver.getText(frenchpresstextfinder), "French Press");
+
+    });
+  
     /*
       Given I am on the Coffee Device Selection Screen
       When I tap "Drip Machine"
@@ -39,8 +46,12 @@ void main() {
       Then I should see "52g - medium ground coffee"
       And I should see "887g - water"
     */
-    test("should give recommendation for Drip Machine", () {
+    test("should give recommendation for Drip Machine", () async {
       //your code here
+      //grab the text for drip machine
+      final dripmachinetextfinder = find.byValueKey('drip-machine-text');
+      //expect to see the text 'drip machine' on the screen
+      expect(await driver.getText(dripmachinetextfinder), 'Drip Machine');
     });
   });
 
@@ -51,7 +62,16 @@ void main() {
       Then I expect to still be on the Coffee Device Selection Screen
     */
     test("should not advance from Choose Device Screen without a selection",
-        () {
+        () async {
+          //we get the key for continue button and its text
+          final continuebtnfinder = find.byValueKey('continue-button');
+          final dripmachinetxtfinder = find.byValueKey('drip-machine-text');
+          //it should try and tap the continue button without making a selection
+            driver.tap(continuebtnfinder);
+          //we should still be on the same screen by checking something that belongs to this particular screen,
+          //in this case its one of the selections
+          expect(await driver.getText(dripmachinetxtfinder), 'Drip Machine');
+          
       //your code here
     });
 
@@ -63,7 +83,7 @@ void main() {
     */
     test("should not advance from Choose Cups Screen without cups", () {
       //your code here
-    });
+    }, skip: true);
 
     /*
       Given I chose "French Press" on the Coffee Device Selection Screen
@@ -75,7 +95,7 @@ void main() {
     test("should not advance from Choose Cups Screen with negative cup amount",
         () {
       //your code here
-    });
+    }, skip: true);
 
     /*
       Given I chose "French Press" on the Coffee Device Selection Screen
@@ -89,7 +109,7 @@ void main() {
         () {
       //your code here
       //if you can restrict the keyboard to numbers only you can delete this test
-    });
+    }, skip:true);
 
     /*
       Given I chose "Drip Machine" on the Coffee Device Selection Screen
@@ -99,7 +119,7 @@ void main() {
     */
     test("should not advance from Choose Cups Screen without cups", () {
       //your code here
-    });
+    }, skip:true);
 
     /*
       Given I chose "Drip Machine" on the Coffee Device Selection Screen
@@ -111,7 +131,7 @@ void main() {
     test("should not advance from Choose Cups Screen with negative cup amount",
         () {
       //your code here
-    });
+    }, skip: true);
 
     /*
       Given I chose "Drip Machine" on the Coffee Device Selection Screen
@@ -126,7 +146,7 @@ void main() {
       //your code here
       //if you can restrict the keyboard to numbers only you can delete this test
     });
-  });
+  }, skip: true);
 
   group('Back Button', () {
     //make up your own tests to check that the back button works

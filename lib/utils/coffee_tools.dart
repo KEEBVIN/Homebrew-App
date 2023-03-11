@@ -1,4 +1,6 @@
 class CoffeeTools {
+
+  
   // Input: number of cups (positive integer)
   // Output: number of ounces in a cup
   static int cupsToOunces(int cups) {
@@ -33,4 +35,6 @@ class CoffeeTools {
     int coffee = (g/17).round();
     return coffee;
   }
+
+  
 }
