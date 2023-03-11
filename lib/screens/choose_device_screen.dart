@@ -1,6 +1,8 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+//import 'package:homebrew/utils/coffee_tools.dart';
+
 
 class ChooseDeviceScreen extends StatefulWidget {
   @override
@@ -8,8 +10,45 @@ class ChooseDeviceScreen extends StatefulWidget {
 }
 
 class _ChooseDeviceScreenState extends State<ChooseDeviceScreen> {
-  bool fp = false;
-  bool dm = false;
+   bool fp = false;
+   bool dm = false;
+   //checks if either are selected
+   bool select = false;
+
+//selection for french press
+  void french_select(){
+    fp = !fp;
+    if(fp){
+      dm = false;
+    }
+
+    setState(() {
+      
+    });
+  }
+
+//selection for drip machine
+  void drip_select(){
+    dm = !dm;
+    if (dm){
+      fp = false;
+    }
+
+    setState(() {
+      
+    });
+  }
+
+//checks if any option was selected
+  void wasSelected(){
+    if(dm || fp ){
+      select = true;
+    }
+    else{
+      select = false;
+    }
+  }
+ 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -39,10 +78,15 @@ class _ChooseDeviceScreenState extends State<ChooseDeviceScreen> {
                             style: TextStyle(
                                 color: Color(0xFF4C748B),
                                 fontFamily: 'Montserrat',
-                                fontSize: 14)),
-                        onTap: () {},
-                        trailing: Icon(Icons.check, color: Color(0xFF4C748B)),
+                                fontSize: 14),
+                                key: Key('french-press-text')),
+                        onTap: () {
+                          french_select();
+                          wasSelected();
+                        },
+                        trailing: fp ? Icon(Icons.check, color: Color(0xFF4C748B), key: Key('french-press-icon'),) : null,
                         tileColor: Color(0xFFF3F3F3),
+                        key: Key('french-press-option'),
                       ),
                       Divider(
                         color: Color(0xFF4C748B),
@@ -54,10 +98,15 @@ class _ChooseDeviceScreenState extends State<ChooseDeviceScreen> {
                             style: TextStyle(
                                 color: Color(0xFF4C748B),
                                 fontFamily: 'Montserrat',
-                                fontSize: 14)),
-                        onTap: () {},
-                        trailing: Icon(Icons.check, color: Color(0xFF4C748B)),
+                                fontSize: 14),
+                                key: Key('drip-machine-text')),
+                        onTap: () {
+                          drip_select();
+                          wasSelected();
+                        },
+                        trailing: dm ? Icon(Icons.check, color: Color(0xFF4C748B), key: Key('drip-machine-icon'),) : null,
                         tileColor: Color(0xFFF3F3F3),
+                        key: Key('drip-machine-option'),
                       )
                     ],
                   ),
@@ -90,14 +139,16 @@ class _ChooseDeviceScreenState extends State<ChooseDeviceScreen> {
                       style: TextStyle(
                           fontFamily: 'Montserrat',
                           fontSize: 14,
-                          color: (fp ? Color(0xFFFFFFFF) : Color(0xFF757474)))),
-                  onPressed: null,
+                          color: (select ? Color(0xFFFFFFFF) : Color(0xFF757474))),
+                          key: Key('continute-button-text')),
+                  onPressed: select ? (){} : null,
                   style: TextButton.styleFrom(
                       backgroundColor:
-                          (fp ? Color(0xFF4C748B) : Color(0xFFE2E2E2)),
+                          (select ? Color(0xFF4C748B) : Color(0xFFE2E2E2)),
                       minimumSize: Size(280, 46),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(20))),
+                      key: Key('continue-button'),
                 ),
                 padding: EdgeInsets.fromLTRB(0, 20, 0, 0)),
           ],
