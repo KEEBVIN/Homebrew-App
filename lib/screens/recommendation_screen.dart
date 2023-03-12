@@ -108,7 +108,7 @@ class _recommendationState extends State<recommendation> {
                       borderRadius: BorderRadius.circular(20))),
               key: Key('done-button'),
             ),
-            Spacer(flex:1),
+            Spacer(flex: 1),
           ],
         )));
   }

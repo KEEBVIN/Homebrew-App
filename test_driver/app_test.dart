@@ -214,8 +214,9 @@ void main() {
   group('Back Button', () {
     //make up your own tests to check that the back button works
     //on every page
-  test("going to the last page then pressing the back button until the selection screen,", () async{
-
+    test(
+        "going to the last page then pressing the back button until the selection screen,",
+        () async {
       final frenchpressbtnfinder = find.byValueKey('french-press-option');
       final frenchpresstextfinder = find.byValueKey('french-press-text');
       final continuebtn = find.byValueKey('continue-button');
@@ -227,7 +228,7 @@ void main() {
       await driver.tap(frenchpressbtnfinder);
       await driver.tap(continuebtn);
 
-    //in the cup input screen
+      //in the cup input screen
       final textfieldfinder = find.byValueKey('text-field');
       await driver.tap(textfieldfinder);
       await driver.enterText('20');
@@ -235,19 +236,12 @@ void main() {
       //after inputting 5 we should be at the last screen
       await driver.tap(continuecupbtn);
 
-
       //now we hit the back button
       await driver.tap(backbtn);
-      expect( await driver.getText(cuptext), "How many cups would you like?");
+      expect(await driver.getText(cuptext), "How many cups would you like?");
 
       await driver.tap(backbtn);
-      expect( await driver.getText(frenchpresstextfinder), "French Press");
-
-
-      
-
-  });
-
-
+      expect(await driver.getText(frenchpresstextfinder), "French Press");
+    });
   });
 }
