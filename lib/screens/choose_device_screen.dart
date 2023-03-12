@@ -16,7 +16,7 @@ class _ChooseDeviceScreenState extends State<ChooseDeviceScreen> {
   bool select = false;
 
   //choice is true for french press and false for drip machine;
-  bool choice;
+  int choice;
 
 //selection for french press
   void french_select() {
@@ -42,10 +42,10 @@ class _ChooseDeviceScreenState extends State<ChooseDeviceScreen> {
   void wasSelected() {
     if (fp) {
       select = true;
-      choice = true;
+      choice = 1;
     } else if (dm) {
       select = true;
-      choice = false;
+      choice = 2;
     } else {
       select = false;
     }
@@ -130,24 +130,6 @@ class _ChooseDeviceScreenState extends State<ChooseDeviceScreen> {
               width: 400,
             ),
             Padding(
-
-                /* TEMPRORARILY GOING TO REMAIN HERE IN CASE CI IS REGRESSED OR SO
-                child: FlatButton(
-                
-                //temp disabled
-                  onPressed: null,
-                  child: Text("Continue",
-                      style: TextStyle(fontFamily: 'Montserrat', fontSize: 14)),
-                  disabledColor: Color(0xFFE2E2E2),
-                  disabledTextColor: Color(0xFF757474),
-                  color: Color(0xFF4C748B),
-                  textColor: Color(0xFFFFFFFF),
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20)),
-                  minWidth: 280,
-                  height: 46,
-                  
-                ), */
                 child: TextButton(
                   child: Text("Continue",
                       style: TextStyle(

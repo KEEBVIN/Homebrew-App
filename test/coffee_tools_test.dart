@@ -27,14 +27,14 @@ void main() {
       var ounces = CoffeeTools.cupsToOunces(1);
       var grams = CoffeeTools.ouncesToGrams(ounces);
       //6oz * 28 = 168grams
-      expect(grams, 168);
+      expect(grams, 170.04);
     });
 
     test('calculates grams on positive number of cups', () {
       var ounces = CoffeeTools.cupsToOunces(4);
       var grams = CoffeeTools.ouncesToGrams(ounces);
       //4 * 6 * 28 = 672
-      expect(grams, 672);
+      expect(grams, 680.16);
     });
 
     test('throws ArgumentError on zero', () {
@@ -51,18 +51,18 @@ group("French press Coffee Tool", () {
       var ounces = CoffeeTools.cupsToOunces(1);
       var grams = CoffeeTools.ouncesToGrams(ounces);
       var amt = CoffeeTools.french(grams);
-      //6oz * 28 = 168grams
-      //168/14 = 12 grams of coffee
-      expect(amt, 12);
+      //6oz * 28.34 = 170.04 grams
+      //170.04/14 = 12.15 grams of coffee
+      expect(amt, 12.15);
     });
 
     test('calculates coffee grams on positive number of cups', () {
       var ounces = CoffeeTools.cupsToOunces(4);
       var grams = CoffeeTools.ouncesToGrams(ounces);
       var amt = CoffeeTools.french(grams);
-      //4 * 6 * 28 = 672
-      //672/14 = 48
-      expect(amt, 48);
+      //4 * 6 * 28.34 = 680.16
+      //680.16/14 = 48.58
+      expect(amt, 48.58);
     });
 
     test('throws ArgumentError on zero', () {
@@ -79,18 +79,18 @@ group("French press Coffee Tool", () {
       var ounces = CoffeeTools.cupsToOunces(1);
       var grams = CoffeeTools.ouncesToGrams(ounces);
       var amt = CoffeeTools.drip(grams);
-      //6oz * 28 = 168grams
-      // 168 / 17 = 10 grams
-      expect(amt, 10);
+      //6oz * 28.34 = 170.04grams
+      // 170.04 / 17 = 10 grams
+      expect(amt, 10.00);
     });
 
     test('calculates coffee grams on positive number of cups', () {
       var ounces = CoffeeTools.cupsToOunces(4);
       var grams = CoffeeTools.ouncesToGrams(ounces);
       var amt = CoffeeTools.drip(grams);
-      //4 * 6 * 28 = 672
-      //672 / 17 = 40 
-      expect(amt, 40);
+      //4 * 6 * 28.34 = 680.16
+      //680.16 / 17 = 40.01
+      expect(amt, 40.01);
     });
 
     test('throws ArgumentError on zero', () {

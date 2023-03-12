@@ -96,4 +96,5 @@ flutter:
     - family: Montserrat-Regular
       fonts:
         - asset: fonts/Montserrat-Regular.ttf
+          style: italic
        

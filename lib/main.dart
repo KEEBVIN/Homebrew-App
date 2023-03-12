@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:homebrew/screens/recommendation_screen.dart';
 import 'package:homebrew/screens/splash_screen.dart';
 
 void main() {
@@ -17,6 +18,7 @@ class MyApp extends StatelessWidget {
         visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
       home: SplashScreen(),
+
     );
   }
 }

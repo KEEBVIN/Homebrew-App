@@ -3,36 +3,44 @@ class CoffeeTools {
   
   // Input: number of cups (positive integer)
   // Output: number of ounces in a cup
-  static int cupsToOunces(int cups) {
+  static double cupsToOunces(double cups) {
     if (cups <= 0) {
       throw ArgumentError();
     }
     return cups * 6;
   }
   //oz from cups to grams of water (int)
-  static int ouncesToGrams(int oz){
+  static double ouncesToGrams(double oz){
     if(oz <= 0){
       throw ArgumentError();
     }
 
-    return oz * 28;
+    return oz * 28.34;
   }
 
 //returns grams needed of coffee for french press (int)
-  static int french(int g){
+  static double french(double g){
     if (g <= 0) {
       throw ArgumentError();
     }
-    int coffee = (g/14).round();
+    double coffee = (g/14);
+    String temp = coffee.toStringAsFixed(2);
+    //only keeps numbers to 2 decimal places
+    //ease of testing,
+    coffee = double.parse(temp);
     return coffee;
   }
 
 //returns grams needed of coffee for drip machine (int)
-  static int drip(int g){
+  static double drip(double g){
     if(g <= 0){
       throw ArgumentError();
     }
-    int coffee = (g/17).round();
+    double coffee = (g/17);
+    String temp = coffee.toStringAsFixed(2);
+    //only keeps numbers to 2 decimal places
+    //ease of testing,
+    coffee = double.parse(temp);
     return coffee;
   }
 
