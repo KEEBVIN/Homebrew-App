@@ -1,16 +1,25 @@
-# homebrew
+# Homebrew 
+A Flutter mobile app that calculates the optimal coffee-to-water ratio 
+based on your coffee machine of choice.
 
-A new Flutter project.
+## Features
+- Select your coffee machine type
+- Get the optimal coffee-to-water ratio instantly
+- Clean, intuitive UI design
+
+## Built With
+- Flutter
+- Dart
+- Test-Driven Development (TDD)
 
 ## Getting Started
+1. Clone the repo
+2. Run `flutter pub get`
+3. Run `flutter run`
 
-This project is a starting point for a Flutter application.
+## Screenshots
+*Coming soon*
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://flutter.dev/docs/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://flutter.dev/docs/cookbook)
-
-For help getting started with Flutter, view our
-[online documentation](https://flutter.dev/docs), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Course Context
+Developed as part of a mobile development course at UTRGV. 
+Independently implemented with a focus on UI/UX design and TDD methodology.
